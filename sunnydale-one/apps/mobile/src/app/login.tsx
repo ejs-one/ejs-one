@@ -13,6 +13,8 @@ export default function LoginScreen() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [resetBusy, setResetBusy] = useState(false);
+  const [resetSent, setResetSent] = useState(false);
 
   async function onSubmit() {
     setBusy(true);
@@ -24,6 +26,25 @@ export default function LoginScreen() {
       return;
     }
     router.replace('/');
+  }
+
+  async function onForgotPassword() {
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail) {
+      setError('Enter your email address first, then tap Forgot password.');
+      return;
+    }
+    setResetBusy(true);
+    setError(null);
+    const { error } = await supabase.auth.resetPasswordForEmail(cleanEmail, {
+      redirectTo: `${SCHOOL.appUrl}/reset-password`,
+    });
+    setResetBusy(false);
+    if (error) {
+      setError(error.message);
+      return;
+    }
+    setResetSent(true);
   }
 
   return (
@@ -42,6 +63,9 @@ export default function LoginScreen() {
               </View>
             </View>
             {error ? <ErrorNote message={error} /> : null}
+            {resetSent ? (
+              <Text style={styles.resetNote}>Check {email.trim().toLowerCase()} for a password-reset link.</Text>
+            ) : null}
             <Field label="Email">
               <Input
                 autoCapitalize="none"
@@ -61,7 +85,13 @@ export default function LoginScreen() {
                 onChangeText={setPassword}
               />
             </Field>
-            <Btn label={busy ? 'Signing in…' : 'Sign in'} onPress={onSubmit} disabled={busy} />
+            <Btn label={busy ? 'Signing in...' : 'Sign in'} onPress={onSubmit} disabled={busy || resetBusy} />
+            <Btn
+              label={resetBusy ? 'Sending link...' : 'Forgot password?'}
+              onPress={onForgotPassword}
+              disabled={busy || resetBusy}
+              variant="secondary"
+            />
             <Text style={styles.footer}>
               New here?{' '}
               <Link href="/signup" style={styles.link}>
