@@ -128,4 +128,5 @@ const styles = StyleSheet.create({
   subtitle: { fontSize: 13, color: '#64748b' },
   footer: { fontSize: 13, color: '#64748b', textAlign: 'center' },
   link: { color: '#36404f', fontWeight: '600' },
+  resetNote: { fontSize: 13, color: '#166534', backgroundColor: '#f0fdf4', padding: 10, borderRadius: 6, textAlign: 'center' },
 });
