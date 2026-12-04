@@ -1,0 +1,8 @@
+{
+  "version": "1.1.4",
+  "versionCode": 6,
+  "releasedOn": "22 November 2026",
+  "downloadUrl": "/downloads/Sunnydale-One-1.1.4-release.apk",
+  "downloadPage": "/download",
+  "notes": "Fixes the learner log screen failing to load for parents."
+}

@@ -1,0 +1,24 @@
+-- Add super_admin to the app_role enum.
+--
+-- This migration deliberately contains nothing but the enum value.
+--
+-- PostgreSQL will not let a value added by ALTER TYPE ... ADD VALUE be used
+-- until the transaction that added it commits: any later statement in this same
+-- file referencing 'super_admin'::app_role fails with
+--
+--   unsafe use of new value of enum type "app_role"
+--
+-- Supabase runs each migration inside a single transaction, so the value and
+-- everything that reads it have to be in separate files. Splitting them is not
+-- a style preference, it is the only form that also survives `supabase db push`
+-- -- the previous migration in this repo was applied by hand over psql, which
+-- autocommits statement by statement and would have hidden the problem.
+--
+-- Appended at the end rather than inserted after 'admin': nothing in the
+-- codebase compares enum values ordinally, and appending avoids renumbering the
+-- six values already in use.
+--
+-- No behaviour changes with this file alone. See
+-- 20261025181000_super_admin_inherits_admin.sql.
+
+ALTER TYPE public.app_role ADD VALUE IF NOT EXISTS 'super_admin';

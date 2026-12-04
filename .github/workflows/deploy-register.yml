@@ -1,0 +1,54 @@
+name: Deploy Register Keeper to Vercel
+
+# Auto-deploys the register app (repository root) to production on every push to
+# main that can affect it. Requires a single repo secret: VERCEL_TOKEN.
+#
+# The app is a Vite SPA whose build inlines VITE_* vars, so the Vercel project
+# holds the Supabase credentials (paid project nkgtkbuvrsmstastevib). `vercel
+# pull` keeps the build in step with those values instead of hardcoding them.
+#
+# Note: if the native Vercel Git integration is later enabled (GitHub App on the
+# org), disable this workflow to avoid double deploys — or keep it and turn OFF
+# Vercel's own auto-deploys.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'sunnydale-one/**'
+      - 'pgtools/**'
+      - 'docs/**'
+      - '.github/workflows/deploy-web.yml'
+
+concurrency:
+  group: deploy-register-keeper
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Vercel production deploy
+    runs-on: ubuntu-latest
+    env:
+      # luma-edge team / register-keeper project (from .vercel/project.json)
+      VERCEL_ORG_ID: team_TqdQzKOl8GqYoKxdjuvVaOHE
+      VERCEL_PROJECT_ID: prj_vhdesWTm0th45ErsDu5XWqxDHzek
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Pull Vercel project settings and env (production)
+        run: npx vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Deploy to production
+        run: npx vercel deploy --prod --yes --token=${{ secrets.VERCEL_TOKEN }}

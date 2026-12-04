@@ -1,0 +1,8 @@
+{
+  "redirects": [{ "source": "/register/", "destination": "/register", "permanent": false }],
+  "rewrites": [
+    { "source": "/register/:path*", "destination": "https://register-keeper.vercel.app/:path*" },
+    { "source": "/register/:path(.+)", "destination": "https://register-keeper.vercel.app/:path" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

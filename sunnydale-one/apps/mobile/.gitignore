@@ -1,0 +1,59 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env*.local
+
+# Firebase/FCM config. Carries a project API key and identifies the Firebase
+# project. It is not a secret the way the signing keystore is - it ships inside
+# every APK anyway - but it does not belong in version control. Copy it from
+# somewhere safe before building on a fresh clone.
+google-services.json
+
+# Release signing material. The .jks and key.properties live outside the repo
+# entirely (see plugins/withReleaseSigning.js); these patterns are a backstop in
+# case someone ever copies them in.
+*.jks
+*.keystore
+key.properties
+
+# Built release artefacts. ~35 MB of binary that changes every build and only
+# ever needs to live on a download page, not in the history.
+*.apk
+*.aab
+
+# typescript
+*.tsbuildinfo
+
+# generated native folders
+/ios
+/android

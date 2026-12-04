@@ -1,0 +1,2 @@
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS staff_type text NOT NULL DEFAULT 'teaching';
+ALTER TABLE public.profiles ADD CONSTRAINT profiles_staff_type_check CHECK (staff_type IN ('teaching','non_teaching'));

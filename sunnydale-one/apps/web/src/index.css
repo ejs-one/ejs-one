@@ -1,0 +1,46 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+
+  /* Register app brand scale (charcoal/slate, aligned to Sunnydale design tokens) */
+  --color-brand-50: #eef1f6;
+  --color-brand-100: #dde3ec;
+  --color-brand-200: #c7d0dc;
+  --color-brand-300: #a6b2c4;
+  --color-brand-400: #7d8ba0;
+  --color-brand-500: #55637a;
+  --color-brand-600: #36404f;
+  --color-brand-700: #293341;
+  --color-brand-800: #1c2430;
+  --color-brand-900: #0f1729;
+
+  /* Register app uses sharp corners (radius 0) */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+}
+
+body {
+  @apply bg-slate-100 text-slate-900 antialiased;
+}
+
+html {
+  /* Stop iOS from inflating text when a phone is held sideways. */
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Fingers, not cursors: no gray flash on tap, and pressed controls give
+   brightness feedback instead of the hover states a phone never sees. */
+a,
+button,
+[role='button'] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled):active {
+  filter: brightness(0.92);
+}

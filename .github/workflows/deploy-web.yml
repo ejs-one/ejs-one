@@ -1,0 +1,67 @@
+name: Deploy Sunnydale One (web) to Vercel
+
+# Auto-deploys the Sunnydale One web app to production on every push to main
+# that touches the app. Requires a single repo secret: VERCEL_TOKEN.
+#
+# Note: if the native Vercel Git integration is later enabled (GitHub App on
+# the sunnydalesecondary5-3591 org), disable this workflow to avoid double
+# deploys — or keep it and turn OFF Vercel's own auto-deploys. The project's
+# rootDirectory has been cleared so the CLI deploys from apps/web; the Git
+# integration must stay off, because it would build from the repository root
+# where there is no index.html.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sunnydale-one/**'
+      - '.github/workflows/deploy-web.yml'
+
+concurrency:
+  group: deploy-sunnydale-one
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Vercel production deploy
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        # index.html lives in apps/web, so every Vercel step must run there.
+        # Building from the workspace root fails with "Could not resolve entry
+        # module index.html" — the CLI runs `vite build` in the current
+        # directory and does not apply the project's rootDirectory setting.
+        working-directory: sunnydale-one/apps/web
+    env:
+      # luma-edge team / sunnydaleone project (from .vercel/project.json)
+      VERCEL_ORG_ID: team_TqdQzKOl8GqYoKxdjuvVaOHE
+      VERCEL_PROJECT_ID: prj_NUyqXaXS84h3pwAAH2SKsDvlaB7s
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: sunnydale-one/package-lock.json
+
+      # The lockfile and the npm workspace root are one level up from the app, so
+      # install runs there; the Vercel steps below run in the app directory.
+      - name: Install dependencies
+        working-directory: sunnydale-one
+        run: npm ci
+
+      - name: Pull Vercel env (production)
+        run: npx vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Build for production
+        run: npx vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+      # Build and deploy both run from apps/web, where index.html lives. That
+      # only works because the project's server-side rootDirectory has been
+      # cleared: while it was set to sunnydale-one/apps/web, the CLI prepended it
+      # to whatever directory it ran from, so the deploy step looked for
+      # sunnydale-one/apps/web/sunnydale-one/apps/web and failed with "The provided
+      # path ... does not exist". Restoring rootDirectory breaks this step again.
+      - name: Deploy to production
+        run: npx vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}

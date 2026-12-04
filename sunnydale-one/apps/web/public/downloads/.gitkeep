@@ -1,0 +1,11 @@
+# The built APK is served from here.
+#
+# Vercel serves whatever is committed to this folder, and the download page links
+# to /downloads/<fileName>. The APK itself is deliberately NOT committed - it is
+# ~35 MB of binary that changes on every build, and it would bloat the history
+# without helping anyone roll back (a new build is always better than an old one).
+#
+# So the folder exists but is empty in git, and the release step copies a fresh
+# APK in before deploying. See RELEASING.md, step 5.
+#
+# .gitkeep is the standard way to keep an otherwise-empty folder in git.

@@ -1,0 +1,43 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Supabase CLI local state
+supabase/.temp/
+
+# Vercel CLI local state
+.vercel/
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# Built Android packages, everywhere except the one place they are meant to be
+# published from. Build output is never committed — with one deliberate
+# exception: apps/web/public/downloads/ holds the APK the school's download page
+# links to, and the deploy workflow builds from a git checkout, so an APK that is
+# not in the repo means a published download link that 404s. One blob per release
+# is a fair price for a deploy that cannot half-work.
+*.apk
+*.aab
+!sunnydale-one/apps/web/public/downloads/*.apk

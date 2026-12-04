@@ -1,0 +1,33 @@
+{
+  "cli": {
+    "version": ">= 24.8.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://nkgtkbuvrsmstastevib.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5rZ3RrYnV2cnNtc3Rhc3RldmliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY3MjAzMjksImV4cCI6MjEwMjI5NjMyOX0.s-Rdhf33ifa6GFXeot-uuR8L5OezUNW1-UestalpHxk"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://nkgtkbuvrsmstastevib.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5rZ3RrYnV2cnNtc3Rhc3RldmliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY3MjAzMjksImV4cCI6MjEwMjI5NjMyOX0.s-Rdhf33ifa6GFXeot-uuR8L5OezUNW1-UestalpHxk"
+      }
+    },
+    "production": {
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://nkgtkbuvrsmstastevib.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5rZ3RrYnV2cnNtc3Rhc3RldmliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY3MjAzMjksImV4cCI6MjEwMjI5NjMyOX0.s-Rdhf33ifa6GFXeot-uuR8L5OezUNW1-UestalpHxk"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}

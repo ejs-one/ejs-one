@@ -1,0 +1,38 @@
+project_id = "nkgtkbuvrsmstastevib"
+
+[functions.send-absence-sms]
+verify_jwt = false
+
+[functions.send-custom-sms]
+verify_jwt = false
+
+[functions.list-users-verification]
+verify_jwt = false
+
+[functions.resend-verification]
+verify_jwt = false
+
+[functions.force-verify-user]
+verify_jwt = false
+
+[functions.admin-reset-password]
+verify_jwt = false
+
+[functions.livekit-token]
+verify_jwt = false
+
+[functions.create-teacher]
+verify_jwt = false
+
+[functions.send-daily-absence-sms]
+verify_jwt = false
+
+[functions.absence-report-confirm]
+verify_jwt = false
+
+# Called only by the notifications trigger in the database, which carries the
+# shared secret out of Vault. verify_jwt is off because that caller has no
+# user JWT; the x-cron-secret check inside the function is the gate.
+[functions.send-notification-push]
+verify_jwt = false
+

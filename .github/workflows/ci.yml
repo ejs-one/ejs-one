@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  register:
+    name: Register app (lint + tests + build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      # Non-blocking: the register app is Lovable-generated and carries ~167
+      # pre-existing lint errors. Test + build are the enforced gates for now.
+      - run: npm run lint
+        continue-on-error: true
+      - run: npm run test
+      - run: npm run build
+
+  sunnydale:
+    name: Sunnydale One (typecheck + build + mobile lint)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sunnydale-one
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: sunnydale-one/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build -w apps/web
+      - run: npm run lint -w apps/mobile
+      - run: npm run typecheck -w apps/mobile
+
+  smoke:
+    name: Production smoke check
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS -o /dev/null -w "sunnydaleone.vercel.app -> %{http_code}\n" https://sunnydaleone.vercel.app

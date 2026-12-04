@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "EJS One",
+    "slug": "ejs-one",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "ejsone",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "za.co.ejskzn.one"
+    },
+    "android": {
+      "package": "za.co.ejskzn.one",
+      "googleServicesFile": "./google-services.json",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0f1729",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#0f1729",
+          "defaultChannel": "ejs"
+        }
+      ],
+      "./plugins/withReleaseSigning.js",
+      "./plugins/withReleaseArchitectures.js"
+    ],
+    "extra": {
+      "router": {}
+    }
+  }
+}

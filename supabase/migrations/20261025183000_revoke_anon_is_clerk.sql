@@ -1,0 +1,40 @@
+-- Close an unauthenticated clerk oracle: is_clerk(uuid) was callable by anon.
+--
+-- public.is_clerk(_user_id) answers "does this account hold the clerk role",
+-- it is SECURITY DEFINER so it reads user_roles straight past RLS, and Postgres
+-- had granted EXECUTE to PUBLIC -- which hands it to anon -- plus an explicit
+-- grant on top. With only the public anon key, which ships inside every APK and
+-- every web bundle, an unauthenticated caller could loop over account uuids and
+-- learn which of them are clerks. Verified live before this change:
+-- has_function_privilege('anon', 'public.is_clerk(uuid)', 'EXECUTE') = true.
+--
+-- is_admin is the model: it already had anon revoked, so the same helper pair
+-- disagreed about who may ask.
+--
+-- Why this cannot break the admissions portal, which must keep working for
+-- anon. Four checks, not an assumption:
+--
+--   1. The only functions whose bodies mention is_clerk are capture_fee_payment,
+--      record_fee_payment, refresh_learner_balances and toggle_fee_block_override.
+--      All four are SECURITY DEFINER -- they execute as their owner, and the
+--      owner keeps EXECUTE -- and all four already had anon revoked in the fee
+--      work, so anon cannot reach them at all. Count of non-definer, anon-callable
+--      functions mentioning is_clerk: 0.
+--   2. Every admission RPC (get_whitelist_with_roles, check_admin_whitelist,
+--      get_application_by_id_number, verify_enrolled_learner,
+--      linked_student_ids, update_application_submission,
+--      attach_application_document) is SECURITY DEFINER, so they run as owner
+--      too and never spend anon's grant.
+--   3. Anon-visible policies calling is_clerk: 0. All seven policies that use it
+--      are bound to authenticated -- the fee reads on enrolled_learners,
+--      learner_balances and fee_payments.
+--   4. Directly: anon keeps no EXECUTE, authenticated keeps it, and the fee
+--      screens were re-read through those policies afterwards.
+--
+-- has_role is deliberately left alone despite anon also holding EXECUTE on it.
+-- Unlike is_clerk it is the predicate RLS policies are written against, and
+-- anon evaluates policies on whatever it can read. Revoking there risks an
+-- admission flow for a gain this migration does not need.
+
+REVOKE EXECUTE ON FUNCTION public.is_clerk(uuid) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION public.is_clerk(uuid) FROM anon;
